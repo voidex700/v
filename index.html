@@ -1,0 +1,1992 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+>
+
+<meta
+  name="description"
+  content="VOIDEX | دنیای بازی‌های آنلاین، سه‌بعدی، مسابقه‌ای و چندنفره"
+>
+
+<meta name="theme-color" content="#080b19">
+
+<title>VOIDEX | دنیای بازی‌های آنلاین</title>
+
+<link
+  id="favicon"
+  rel="icon"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E"
+>
+
+<link rel="stylesheet" href="style.css?v=9a409c57">
+
+<style>
+/* =========================================
+   VOIDEX — تنظیمات فارسی
+========================================= */
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  direction: rtl;
+  text-align: right;
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.topbar {
+  direction: rtl;
+}
+
+.brand {
+  direction: rtl;
+}
+
+.brand-name {
+  direction: ltr;
+  display: inline-block;
+  font-family: Arial, Tahoma, sans-serif;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.search {
+  direction: rtl;
+}
+
+#search {
+  direction: rtl;
+  text-align: right;
+}
+
+.topnav {
+  direction: rtl;
+}
+
+.catbar {
+  direction: rtl;
+}
+
+.chip {
+  white-space: nowrap;
+}
+
+.content {
+  direction: rtl;
+}
+
+.hero {
+  direction: rtl;
+  text-align: right;
+}
+
+.hero h1 {
+  line-height: 1.7;
+}
+
+.hero p {
+  line-height: 2;
+}
+
+.section-head {
+  direction: rtl;
+}
+
+.sort {
+  direction: rtl;
+}
+
+.grid {
+  direction: rtl;
+}
+
+.empty {
+  text-align: center;
+}
+
+.modal {
+  direction: rtl;
+}
+
+.player-bar {
+  direction: rtl;
+}
+
+.player-title {
+  direction: rtl;
+}
+
+.player-score {
+  direction: rtl;
+}
+
+.player-actions {
+  direction: ltr;
+}
+
+.player-stage {
+  direction: ltr;
+}
+
+.player-help {
+  direction: rtl;
+  text-align: center;
+}
+
+.dialog {
+  direction: rtl;
+  text-align: right;
+}
+
+.dialog-head {
+  direction: rtl;
+}
+
+.field {
+  direction: rtl;
+  text-align: right;
+}
+
+.field input,
+.field select {
+  direction: rtl;
+}
+
+.check {
+  direction: rtl;
+}
+
+.row {
+  direction: rtl;
+}
+
+.chat {
+  direction: rtl;
+  text-align: right;
+}
+
+.chat-head {
+  direction: rtl;
+}
+
+.chat-rooms {
+  direction: rtl;
+}
+
+.rooms-head {
+  direction: rtl;
+}
+
+.chat-tools {
+  direction: rtl;
+}
+
+.chat-log {
+  direction: rtl;
+  text-align: right;
+}
+
+.chat-send {
+  direction: rtl;
+}
+
+#chat-input {
+  direction: rtl;
+  text-align: right;
+}
+
+.hint {
+  line-height: 1.9;
+}
+
+kbd {
+  direction: ltr;
+  display: inline-block;
+}
+
+input[type="url"] {
+  direction: ltr;
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .catbar {
+    direction: rtl;
+  }
+
+  .hero h1 {
+    font-size: clamp(25px, 7vw, 42px);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================================
+     نوار بالایی
+========================================= -->
+
+<header class="topbar">
+
+  <a
+    class="brand"
+    href="#"
+    data-nav="home"
+    aria-label="صفحه اصلی VOIDEX"
+  >
+    <span class="brand-icon">🎮</span>
+
+    <span class="brand-name">
+      VOIDEX
+    </span>
+
+    <span
+      class="dev-tag"
+      id="dev-tag"
+      hidden
+    >
+      توسعه‌دهنده
+    </span>
+  </a>
+
+  <div class="search">
+
+    <span class="search-icon">🔍</span>
+
+    <input
+      id="search"
+      type="search"
+      placeholder="جستجوی بازی‌ها… (کلید /)"
+      aria-label="جستجوی بازی"
+      autocomplete="off"
+    >
+
+  </div>
+
+  <nav class="topnav" aria-label="منوی اصلی">
+
+    <button
+      class="icon-btn chat-btn"
+      id="btn-chat"
+      title="گفت‌وگو با دوستان"
+      aria-label="گفت‌وگو با دوستان"
+    >
+      💬
+
+      <span
+        class="chat-badge"
+        id="chat-badge"
+        hidden
+      ></span>
+    </button>
+
+    <button
+      class="icon-btn"
+      id="btn-settings"
+      title="تنظیمات"
+      aria-label="تنظیمات"
+    >
+      ⚙️
+    </button>
+
+    <button
+      class="panic"
+      id="btn-panic"
+      title="خروج سریع"
+    >
+      <span class="panic-dot"></span>
+
+      <span>
+        خروج سریع
+      </span>
+
+      <kbd id="panic-key-label">`</kbd>
+    </button>
+
+  </nav>
+
+</header>
+
+<!-- =========================================
+     دسته‌بندی بازی‌ها
+========================================= -->
+
+<nav class="catbar" aria-label="دسته‌بندی بازی‌ها">
+
+  <button
+    class="chip active"
+    data-cat="all"
+  >
+    🏠 همه بازی‌ها
+  </button>
+
+  <button
+    class="chip"
+    data-cat="favorites"
+  >
+    ⭐ علاقه‌مندی‌ها
+  </button>
+
+  <button
+    class="chip"
+    data-cat="recent"
+  >
+    🕒 اخیراً بازی‌شده
+  </button>
+
+  <span class="chip-sep"></span>
+
+  <button
+    class="chip"
+    data-cat="arcade"
+  >
+    🕹️ آرکید
+  </button>
+
+  <button
+    class="chip"
+    data-cat="puzzle"
+  >
+    🧩 معمایی
+  </button>
+
+  <button
+    class="chip"
+    data-cat="action"
+  >
+    💥 اکشن
+  </button>
+
+  <button
+    class="chip"
+    data-cat="classic"
+  >
+    ♟️ کلاسیک
+  </button>
+
+  <button
+    class="chip"
+    data-cat="racing"
+  >
+    🏎️ مسابقه‌ای
+  </button>
+
+  <button
+    class="chip"
+    data-cat="3d"
+  >
+    🧊 سه‌بعدی
+  </button>
+
+  <button
+    class="chip"
+    data-cat="remix"
+  >
+    🎨 نسخه‌های ویژه
+  </button>
+
+  <button
+    class="chip"
+    data-cat="web"
+  >
+    🌐 بازی‌های وب
+  </button>
+
+  <button
+    class="chip"
+    data-cat="custom"
+  >
+    🔗 لینک‌های من
+  </button>
+
+  <span
+    class="chip-count"
+    id="stat-count"
+  ></span>
+
+</nav>
+
+<!-- اطلاعیه -->
+
+<div
+  class="announce"
+  id="announce"
+  hidden
+></div>
+
+<!-- =========================================
+     محتوای اصلی
+========================================= -->
+
+<div class="layout">
+
+  <main class="content">
+
+    <!-- بنر اصلی VOIDEX -->
+
+    <section class="hero" id="hero">
+
+      <div>
+
+        <h1>
+          هر بازی، هرجا، هرزمان.
+        </h1>
+
+        <p>
+          به دنیای بازی‌های VOIDEX خوش آمدی!
+          بازی‌های موردعلاقه‌ات را مستقیماً در همین صفحه
+          اجرا کن و از بازی کردن لذت ببر.
+
+          با کلید
+
+          <kbd id="hero-key">`</kbd>
+
+          یا دکمه خروج سریع می‌توانی به
+
+          <span id="hero-safe">
+            Microsoft Teams
+          </span>
+
+          منتقل شوی.
+        </p>
+
+      </div>
+
+      <button
+        class="escape-big"
+        id="btn-panic-hero"
+      >
+
+        <span class="escape-icon">
+          🚪
+        </span>
+
+        <span>
+
+          <small>
+            خروج سریع به
+          </small>
+
+          <b id="hero-safe-btn">
+            Microsoft Teams
+          </b>
+
+        </span>
+
+      </button>
+
+    </section>
+
+    <!-- عنوان و مرتب‌سازی -->
+
+    <div class="section-head">
+
+      <h2 id="section-title">
+        همه بازی‌ها
+      </h2>
+
+      <div class="sort">
+
+        <label>
+          مرتب‌سازی
+
+          <select id="sort">
+
+            <option value="name">
+              نام (A تا Z)
+            </option>
+
+            <option value="plays">
+              پربازی‌ترین
+            </option>
+
+            <option value="new">
+              جدیدترین
+            </option>
+
+          </select>
+
+        </label>
+
+      </div>
+
+    </div>
+
+    <!-- کارت‌های بازی -->
+
+    <div
+      class="grid"
+      id="grid"
+    ></div>
+
+    <!-- زمانی که بازی وجود ندارد -->
+
+    <div
+      class="empty"
+      id="empty"
+      hidden
+    >
+
+      <div class="empty-icon">
+        🫥
+      </div>
+
+      <p id="empty-text">
+        هنوز چیزی اینجا نیست.
+      </p>
+
+    </div>
+
+  </main>
+
+</div>
+
+<!-- =========================================
+     پنجره اجرای بازی
+========================================= -->
+
+<div
+  class="modal"
+  id="player"
+  role="dialog"
+  aria-modal="true"
+  aria-label="اجرای بازی"
+  hidden
+>
+
+  <div class="player-frame">
+
+    <div class="player-bar">
+
+      <div class="player-title">
+
+        <span id="player-emoji"></span>
+
+        <span id="player-name"></span>
+
+      </div>
+
+      <div class="player-score">
+
+        بهترین رکورد:
+
+        <b id="player-best">
+          ۰
+        </b>
+
+        <span
+          class="hacks-badge"
+          id="player-hacks"
+          title="حالت ویژه فعال است. کلیدهای [ و ] سرعت را تغییر می‌دهند و نگه‌داشتن \ بازی را متوقف می‌کند."
+          hidden
+        ></span>
+
+      </div>
+
+      <div class="player-actions">
+
+        <button
+          class="panic panic-mini"
+          id="player-panic"
+          title="خروج سریع"
+        >
+
+          <span class="panic-dot"></span>
+
+          <span id="player-panic-label">
+            خروج سریع
+          </span>
+
+        </button>
+
+        <button
+          class="mini"
+          id="player-open"
+          title="باز کردن در تب جدید"
+          aria-label="باز کردن در تب جدید"
+          hidden
+        >
+          ↗
+        </button>
+
+        <button
+          class="mini"
+          id="player-restart"
+          title="شروع مجدد بازی (R)"
+          aria-label="شروع مجدد بازی"
+        >
+          ↻
+        </button>
+
+        <button
+          class="mini"
+          id="player-fav"
+          title="افزودن به علاقه‌مندی‌ها"
+          aria-label="علاقه‌مندی"
+        >
+          ☆
+        </button>
+
+        <button
+          class="mini"
+          id="player-full"
+          title="تمام‌صفحه (F)"
+          aria-label="تمام‌صفحه"
+        >
+          ⛶
+        </button>
+
+        <button
+          class="mini"
+          id="player-close"
+          title="بستن بازی (Esc)"
+          aria-label="بستن بازی"
+        >
+          ✕
+        </button>
+
+      </div>
+
+    </div>
+
+    <div
+      class="player-stage"
+      id="stage"
+    ></div>
+
+    <div
+      class="player-help"
+      id="player-help"
+    ></div>
+
+  </div>
+
+</div>
+
+<!-- =========================================
+     تنظیمات
+========================================= -->
+
+<div
+  class="modal"
+  id="settings"
+  role="dialog"
+  aria-modal="true"
+  aria-label="تنظیمات VOIDEX"
+  hidden
+>
+
+  <div class="dialog">
+
+    <div class="dialog-head">
+
+      <h2>
+        ⚙️ تنظیمات VOIDEX
+      </h2>
+
+      <button
+        class="mini"
+        id="settings-close"
+        title="بستن تنظیمات"
+        aria-label="بستن تنظیمات"
+      >
+        ✕
+      </button>
+
+    </div>
+
+    <!-- تنظیمات خروج سریع -->
+
+    <h3>
+      🚨 خروج سریع
+    </h3>
+
+    <p class="hint">
+      با زدن دکمه خروج سریع به چه صفحه‌ای منتقل شوی؟
+    </p>
+
+    <div
+      class="presets"
+      id="panic-presets"
+    ></div>
+
+    <label class="field">
+
+      آدرس دلخواه
+
+      <input
+        id="set-panic-url"
+        type="url"
+        placeholder="https://…"
+      >
+
+    </label>
+
+    <div class="row">
+
+      <label class="field">
+
+        کلید میانبر
+
+        <input
+          id="set-panic-key"
+          type="text"
+          readonly
+          placeholder="کلیک کن و یک کلید بزن"
+        >
+
+      </label>
+
+      <label class="field">
+
+        نحوه انتقال
+
+        <select id="set-panic-mode">
+
+          <option value="replace">
+            جایگزینی صفحه فعلی
+          </option>
+
+          <option value="same">
+            انتقال در همین تب
+          </option>
+
+          <option value="newtab">
+            باز کردن تب جدید و بستن بازی
+          </option>
+
+        </select>
+
+      </label>
+
+    </div>
+
+    <label class="check">
+
+      <input
+        type="checkbox"
+        id="set-panic-dblesc"
+        checked
+      >
+
+      فعال شدن خروج سریع با دو بار زدن کلید Escape
+
+    </label>
+
+    <!-- تنظیمات عنوان و آیکون -->
+
+    <h3>
+      🎭 ظاهر تب مرورگر
+    </h3>
+
+    <p class="hint">
+      عنوان و آیکون تب مرورگر را شخصی‌سازی کن.
+    </p>
+
+    <div
+      class="presets"
+      id="cloak-presets"
+    ></div>
+
+    <div class="row">
+
+      <label class="field">
+
+        عنوان تب
+
+        <input
+          id="set-cloak-title"
+          type="text"
+          placeholder="VOIDEX"
+        >
+
+      </label>
+
+      <label class="field">
+
+        آدرس آیکون
+
+        <input
+          id="set-cloak-icon"
+          type="text"
+          placeholder="https://…/favicon.ico"
+        >
+
+      </label>
+
+    </div>
+
+    <!-- تنظیمات ظاهر -->
+
+    <h3>
+      🎨 ظاهر سایت
+    </h3>
+
+    <div class="row">
+
+      <label class="field">
+
+        تم
+
+        <select id="set-theme">
+
+          <option value="midnight">
+            نیمه‌شب
+          </option>
+
+          <option value="ocean">
+            اقیانوسی
+          </option>
+
+          <option value="forest">
+            جنگلی
+          </option>
+
+          <option value="candy">
+            رنگارنگ
+          </option>
+
+          <option value="light">
+            روشن
+          </option>
+
+        </select>
+
+      </label>
+
+      <label class="check">
+
+        <input
+          type="checkbox"
+          id="set-sound"
+          checked
+        >
+
+        جلوه‌های صوتی
+
+      </label>
+
+    </div>
+
+    <!-- لینک‌های شخصی -->
+
+    <div id="my-links-section">
+
+      <h3>
+        🔗 لینک‌های من
+      </h3>
+
+      <p class="hint">
+        بازی‌های دلخواهت را از اینترنت اضافه کن و در
+        همین صفحه اجرا کن.
+      </p>
+
+      <div class="row">
+
+        <input
+          id="add-name"
+          type="text"
+          placeholder="نام بازی"
+        >
+
+        <input
+          id="add-url"
+          type="url"
+          placeholder="https://…"
+        >
+
+        <button
+          class="btn"
+          id="add-link"
+        >
+          افزودن
+        </button>
+
+      </div>
+
+      <label class="check">
+
+        <input
+          type="checkbox"
+          id="add-newtab"
+        >
+
+        باز کردن در تب جدید، برای سایت‌هایی که اجازه
+        نمایش در صفحه را نمی‌دهند
+
+      </label>
+
+      <div
+        id="custom-list"
+        class="custom-list"
+      ></div>
+
+    </div>
+
+    <!-- مدیریت داده‌ها -->
+
+    <h3>
+      🧹 مدیریت اطلاعات
+    </h3>
+
+    <div class="row">
+
+      <button
+        class="btn ghost"
+        id="export-data"
+      >
+        دریافت نسخه پشتیبان تنظیمات
+      </button>
+
+      <button
+        class="btn ghost"
+        id="import-data"
+      >
+        وارد کردن اطلاعات
+      </button>
+
+      <button
+        class="btn danger"
+        id="reset-data"
+      >
+        بازنشانی همه اطلاعات
+      </button>
+
+    </div>
+
+    <p class="hint">
+
+      <a
+        href="admin.html"
+        id="open-admin"
+        class="admin-link"
+      >
+        🛠️ پنل مدیریت
+      </a>
+
+      —
+
+      مخفی کردن بازی‌ها، تغییر نام آن‌ها، سنجاق کردن
+      علاقه‌مندی‌ها و تنظیم نمایش سایت برای کاربران جدید.
+
+    </p>
+
+  </div>
+
+</div>
+
+<!-- =========================================
+     چت آنلاین VOIDEX
+========================================= -->
+
+<aside
+  class="chat"
+  id="chat"
+  aria-label="چت VOIDEX"
+  hidden
+>
+
+  <div class="chat-head">
+
+    <div>
+
+      <b>
+        💬 چت VOIDEX
+      </b>
+
+      <span
+        class="chat-status"
+        id="chat-status"
+      >
+        در حال اتصال…
+      </span>
+
+    </div>
+
+    <button
+      class="mini"
+      id="chat-close"
+      title="بستن چت"
+      aria-label="بستن چت"
+    >
+      ✕
+    </button>
+
+  </div>
+
+  <!-- اتاق‌های گفتگو -->
+
+  <div class="chat-rooms">
+
+    <div class="rooms-head">
+
+      <span>
+        اتاق‌ها
+      </span>
+
+      <span>
+        برای ورود انتخاب کن
+      </span>
+
+    </div>
+
+    <div
+      class="room-chips"
+      id="room-chips"
+    ></div>
+
+    <form
+      class="room-join"
+      id="room-join"
+    >
+
+      <input
+        id="chat-room"
+        placeholder="کد اتاق خصوصی"
+        maxlength="12"
+        spellcheck="false"
+        autocomplete="off"
+      >
+
+      <button
+        class="btn ghost"
+        type="submit"
+      >
+        ورود
+      </button>
+
+    </form>
+
+  </div>
+
+  <!-- ابزارهای چت -->
+
+  <div class="chat-tools">
+
+    <label class="field">
+
+      نام شما
+
+      <input
+        id="chat-name"
+        maxlength="16"
+        placeholder="مثلاً VOIDEX"
+        autocomplete="off"
+      >
+
+    </label>
+
+    <button
+      class="btn"
+      id="chat-link"
+      title="کپی لینک دعوت به این اتاق"
+    >
+      🔗 لینک دعوت
+    </button>
+
+    <button
+      class="btn ghost"
+      id="chat-new-room"
+      title="ساخت یک اتاق خصوصی جدید"
+    >
+      اتاق خصوصی جدید
+    </button>
+
+    <button
+      class="btn ghost"
+      id="chat-public"
+      title="عمومی کردن این اتاق"
+    >
+      عمومی کردن اتاق
+    </button>
+
+  </div>
+
+  <p class="hint chat-hint">
+
+    🌍 اتاق عمومی برای همه بازیکنان قابل دسترسی است.
+    پیام‌ها از یک سرویس عمومی عبور می‌کنند؛ بنابراین
+    از ارسال اطلاعات شخصی خودداری کن.
+
+  </p>
+
+  <!-- پیام‌ها -->
+
+  <div
+    class="chat-log"
+    id="chat-log"
+  ></div>
+
+  <!-- ارسال پیام -->
+
+  <form
+    class="chat-send"
+    id="chat-form"
+  >
+
+    <input
+      id="chat-input"
+      placeholder="پیامت را بنویس…"
+      autocomplete="off"
+      maxlength="300"
+    >
+
+    <button
+      class="btn"
+      type="submit"
+    >
+      ارسال
+    </button>
+
+  </form>
+
+</aside>
+
+<!-- اعلان‌های سایت -->
+
+<div
+  class="toast"
+  id="toast"
+  hidden
+></div>
+
+<!-- =========================================
+     فایل‌های اصلی بازی‌ها
+========================================= -->
+
+<script src="games.js?v=7ffac171"></script>
+
+<script src="racing.js?v=3c058ab1"></script>
+
+<script src="dirtbike.js?v=10f482de"></script>
+
+<script src="worldcup.js?v=c9110e76"></script>
+
+<script src="remix-a.js?v=1880a231"></script>
+
+<script src="remix-b.js?v=5d123630"></script>
+
+<script src="remix-c.js?v=a1646ddd"></script>
+
+<script src="remix-d.js?v=0e4494d9"></script>
+
+<script src="remix-e.js?v=0f85045e"></script>
+
+<script src="lib/three.min.js?v=05e2f1c4"></script>
+
+<script src="three-d.js?v=1d5a6544"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js"></script>
+
+<script src="weblinks.js?v=2ac4b7bb"></script>
+
+<script src="site-config.js?v=b2513be5"></script>
+
+<script src="app.js?v=8865c19b"></script>
+
+<script src="chat.js?v=655e851d"></script>
+
+<!-- =========================================
+     موتور ترجمه فارسی VOIDEX
+========================================= -->
+
+<script>
+(function () {
+  "use strict";
+
+  const translations = {
+
+    /* نام سایت */
+
+    "Games Portal": "VOIDEX",
+
+    /* صفحه اصلی */
+
+    "Play anything, anywhere.":
+      "هر بازی، هرجا، هرزمان.",
+
+    "All games": "همه بازی‌ها",
+
+    "All": "همه بازی‌ها",
+
+    "Favourites": "علاقه‌مندی‌ها",
+
+    "Favorites": "علاقه‌مندی‌ها",
+
+    "Recent": "اخیراً بازی‌شده",
+
+    "Arcade": "آرکید",
+
+    "Puzzle": "معمایی",
+
+    "Action": "اکشن",
+
+    "Classic": "کلاسیک",
+
+    "Racing": "مسابقه‌ای",
+
+    "3D": "سه‌بعدی",
+
+    "Remixes": "نسخه‌های ویژه",
+
+    "Web games": "بازی‌های وب",
+
+    "My links": "لینک‌های من",
+
+    "Nothing here yet.":
+      "هنوز چیزی اینجا نیست.",
+
+    "Most played": "پربازی‌ترین",
+
+    "Newest": "جدیدترین",
+
+    "Sort": "مرتب‌سازی",
+
+    "Play": "بازی کن",
+
+    "Play now": "شروع بازی",
+
+    "New": "جدید",
+
+    "Popular": "محبوب",
+
+    "Featured": "ویژه",
+
+    "Pinned": "سنجاق‌شده",
+
+    "Search": "جستجو",
+
+    "No games found":
+      "هیچ بازی‌ای پیدا نشد",
+
+    "No results":
+      "نتیجه‌ای پیدا نشد",
+
+    "No games found.":
+      "هیچ بازی‌ای پیدا نشد.",
+
+    "No matching games.":
+      "بازی مطابق جستجوی شما پیدا نشد.",
+
+    "Try a different search":
+      "عبارت دیگری را جستجو کن",
+
+    "Clear search":
+      "پاک کردن جستجو",
+
+    "Clear filters":
+      "پاک کردن فیلترها",
+
+    "Show all":
+      "نمایش همه",
+
+    "Load more":
+      "نمایش بازی‌های بیشتر",
+
+    /* بازی‌ها */
+
+    "Best": "بهترین رکورد",
+
+    "Score": "امتیاز",
+
+    "High score": "بالاترین امتیاز",
+
+    "Favourite": "علاقه‌مندی",
+
+    "Favorite": "علاقه‌مندی",
+
+    "Add to favourites":
+      "افزودن به علاقه‌مندی‌ها",
+
+    "Add to favorites":
+      "افزودن به علاقه‌مندی‌ها",
+
+    "Remove from favourites":
+      "حذف از علاقه‌مندی‌ها",
+
+    "Remove from favorites":
+      "حذف از علاقه‌مندی‌ها",
+
+    "Restart": "شروع مجدد",
+
+    "Restart (R)": "شروع مجدد بازی (R)",
+
+    "Fullscreen": "تمام‌صفحه",
+
+    "Fullscreen (F)": "تمام‌صفحه (F)",
+
+    "Close": "بستن",
+
+    "Close (Esc)": "بستن بازی (Esc)",
+
+    "Open in a new tab":
+      "باز کردن در تب جدید",
+
+    "Loading": "در حال بارگذاری",
+
+    "Loading…": "در حال بارگذاری…",
+
+    "Loading...": "در حال بارگذاری...",
+
+    "Game over": "بازی تمام شد",
+
+    "Game Over": "بازی تمام شد",
+
+    "You win!": "برنده شدی!",
+
+    "Paused": "بازی متوقف شد",
+
+    "Resume": "ادامه بازی",
+
+    "Continue": "ادامه",
+
+    "Start": "شروع",
+
+    "Start game": "شروع بازی",
+
+    "Play again": "بازی دوباره",
+
+    "Next": "بعدی",
+
+    "Back": "بازگشت",
+
+    "Menu": "منو",
+
+    "Main menu": "منوی اصلی",
+
+    "Level": "مرحله",
+
+    "Lives": "جان‌ها",
+
+    "Time": "زمان",
+
+    "Points": "امتیاز",
+
+    "Speed": "سرعت",
+
+    "Easy": "آسان",
+
+    "Medium": "متوسط",
+
+    "Hard": "سخت",
+
+    /* تنظیمات */
+
+    "Settings": "تنظیمات",
+
+    "Panic": "خروج سریع",
+
+    "PANIC": "خروج سریع",
+
+    "Panic button": "خروج سریع",
+
+    "Custom URL": "آدرس دلخواه",
+
+    "Hotkey": "کلید میانبر",
+
+    "Action": "عملیات",
+
+    "Replace this tab (no back button)":
+      "جایگزینی صفحه فعلی",
+
+    "Go there in this tab":
+      "انتقال در همین تب",
+
+    "Open new tab + hide game":
+      "باز کردن تب جدید و بستن بازی",
+
+    "Tab disguise":
+      "ظاهر تب مرورگر",
+
+    "Tab title": "عنوان تب",
+
+    "Icon URL": "آدرس آیکون",
+
+    "Look": "ظاهر سایت",
+
+    "Theme": "تم",
+
+    "Midnight": "نیمه‌شب",
+
+    "Ocean": "اقیانوسی",
+
+    "Forest": "جنگلی",
+
+    "Candy": "رنگارنگ",
+
+    "Light": "روشن",
+
+    "Sound effects": "جلوه‌های صوتی",
+
+    "Data": "مدیریت اطلاعات",
+
+    "Export settings":
+      "دریافت نسخه پشتیبان تنظیمات",
+
+    "Import": "وارد کردن اطلاعات",
+
+    "Reset everything":
+      "بازنشانی همه اطلاعات",
+
+    "Admin panel": "پنل مدیریت",
+
+    "Add": "افزودن",
+
+    "Remove": "حذف",
+
+    "Delete": "حذف",
+
+    "Save": "ذخیره",
+
+    "Cancel": "لغو",
+
+    "Confirm": "تأیید",
+
+    "Enabled": "فعال",
+
+    "Disabled": "غیرفعال",
+
+    "On": "روشن",
+
+    "Off": "خاموش",
+
+    /* چت */
+
+    "Chat": "چت VOIDEX",
+
+    "Chat with friends":
+      "گفت‌وگو با دوستان",
+
+    "connecting…": "در حال اتصال…",
+
+    "connecting...": "در حال اتصال...",
+
+    "Connecting…": "در حال اتصال…",
+
+    "Connected": "متصل شد",
+
+    "connected": "متصل شد",
+
+    "Disconnected": "اتصال قطع شد",
+
+    "disconnected": "اتصال قطع شد",
+
+    "Offline": "آفلاین",
+
+    "Online": "آنلاین",
+
+    "Rooms": "اتاق‌ها",
+
+    "tap one to join":
+      "برای ورود انتخاب کن",
+
+    "Join": "ورود",
+
+    "Your name": "نام شما",
+
+    "Invite link": "لینک دعوت",
+
+    "New private": "اتاق خصوصی جدید",
+
+    "Make public": "عمومی کردن اتاق",
+
+    "Private": "خصوصی",
+
+    "Public": "عمومی",
+
+    "Everyone": "اتاق عمومی",
+
+    "Send": "ارسال",
+
+    "Copy": "کپی",
+
+    "Copied": "کپی شد",
+
+    "Copied!": "کپی شد!",
+
+    "Invite link copied!":
+      "لینک دعوت کپی شد!",
+
+    "Joined room":
+      "وارد اتاق شدی",
+
+    "New room created":
+      "اتاق جدید ساخته شد",
+
+    "Room is public":
+      "اتاق عمومی شد",
+
+    "No messages yet":
+      "هنوز پیامی وجود ندارد",
+
+    "Type a message":
+      "پیامت را بنویس",
+
+    "You": "شما",
+
+    /* پیام‌های عمومی */
+
+    "Yes": "بله",
+
+    "No": "خیر",
+
+    "OK": "باشه",
+
+    "Error": "خطا",
+
+    "Success": "با موفقیت انجام شد",
+
+    "Done": "انجام شد",
+
+    "Warning": "هشدار",
+
+    "Are you sure?":
+      "آیا مطمئن هستی؟",
+
+    "Something went wrong":
+      "مشکلی پیش آمد",
+
+    "Please try again":
+      "لطفاً دوباره تلاش کن",
+
+    "Copied to clipboard":
+      "در کلیپ‌بورد کپی شد"
+  };
+
+  const titleTranslations = {
+
+    "Chat with friends":
+      "گفت‌وگو با دوستان",
+
+    "Settings":
+      "تنظیمات",
+
+    "Panic! Jump to a safe page":
+      "خروج سریع",
+
+    "Panic! Jump to the safe page":
+      "خروج سریع",
+
+    "Open in a new tab":
+      "باز کردن در تب جدید",
+
+    "Restart (R)":
+      "شروع مجدد بازی (R)",
+
+    "Favourite":
+      "علاقه‌مندی",
+
+    "Favorite":
+      "علاقه‌مندی",
+
+    "Fullscreen (F)":
+      "تمام‌صفحه (F)",
+
+    "Close (Esc)":
+      "بستن بازی (Esc)",
+
+    "Close chat":
+      "بستن چت",
+
+    "Copies a link that opens the site in this room":
+      "کپی لینک دعوت به اتاق",
+
+    "Start a private room with a fresh code":
+      "ساخت اتاق خصوصی جدید",
+
+    "List this room so anyone can find and join it":
+      "عمومی کردن اتاق"
+  };
+
+  const placeholderTranslations = {
+
+    "Search games…  (press /)":
+      "جستجوی بازی‌ها… (کلید /)",
+
+    "Search games...":
+      "جستجوی بازی‌ها...",
+
+    "Private room code":
+      "کد اتاق خصوصی",
+
+    "e.g. Theo":
+      "مثلاً VOIDEX",
+
+    "Say something…":
+      "پیامت را بنویس…",
+
+    "Say something...":
+      "پیامت را بنویس...",
+
+    "Name":
+      "نام بازی",
+
+    "click, then press a key":
+      "کلیک کن و یک کلید بزن",
+
+    "Games Portal":
+      "VOIDEX"
+  };
+
+  const textCache = new WeakMap();
+
+  let translating = false;
+
+  function translateValue(value, dictionary) {
+
+    if (typeof value !== "string") {
+      return value;
+    }
+
+    const trimmed = value.trim();
+
+    if (!trimmed) {
+      return value;
+    }
+
+    if (Object.prototype.hasOwnProperty.call(
+      dictionary,
+      trimmed
+    )) {
+
+      const leading =
+        value.match(/^\s*/)[0];
+
+      const trailing =
+        value.match(/\s*$/)[0];
+
+      return leading + dictionary[trimmed] + trailing;
+    }
+
+    return value;
+  }
+
+  function translateTextNode(node) {
+
+    if (!node || node.nodeType !== 3) {
+      return;
+    }
+
+    const parent = node.parentElement;
+
+    if (!parent) {
+      return;
+    }
+
+    if (
+      parent.closest(
+        "script, style, textarea, .player-stage, #stage"
+      )
+    ) {
+      return;
+    }
+
+    const original = node.nodeValue;
+
+    if (textCache.get(node) === original) {
+      return;
+    }
+
+    const translated =
+      translateValue(original, translations);
+
+    if (translated !== original) {
+
+      textCache.set(node, translated);
+
+      node.nodeValue = translated;
+
+    } else {
+
+      textCache.set(node, original);
+
+    }
+  }
+
+  function translateAttributes(element) {
+
+    if (!element || element.nodeType !== 1) {
+      return;
+    }
+
+    if (element.closest(".player-stage, #stage")) {
+      return;
+    }
+
+    if (element.hasAttribute("placeholder")) {
+
+      const original =
+        element.getAttribute("placeholder");
+
+      const translated =
+        translateValue(
+          original,
+          placeholderTranslations
+        );
+
+      if (translated !== original) {
+        element.setAttribute(
+          "placeholder",
+          translated
+        );
+      }
+    }
+
+    if (element.hasAttribute("title")) {
+
+      const original =
+        element.getAttribute("title");
+
+      const translated =
+        translateValue(
+          original,
+          titleTranslations
+        );
+
+      if (translated !== original) {
+        element.setAttribute("title", translated);
+      }
+    }
+
+    if (element.hasAttribute("aria-label")) {
+
+      const original =
+        element.getAttribute("aria-label");
+
+      const translated =
+        translateValue(
+          original,
+          titleTranslations
+        );
+
+      if (translated !== original) {
+        element.setAttribute(
+          "aria-label",
+          translated
+        );
+      }
+    }
+  }
+
+  function translateTree(root) {
+
+    if (!root) {
+      return;
+    }
+
+    if (root.nodeType === 3) {
+
+      translateTextNode(root);
+
+      return;
+    }
+
+    if (
+      root.nodeType !== 1 &&
+      root.nodeType !== 9
+    ) {
+      return;
+    }
+
+    if (root.nodeType === 1) {
+      translateAttributes(root);
+    }
+
+    const walker = document.createTreeWalker(
+      root,
+      NodeFilter.SHOW_ELEMENT |
+      NodeFilter.SHOW_TEXT
+    );
+
+    while (walker.nextNode()) {
+
+      const node = walker.currentNode;
+
+      if (node.nodeType === 3) {
+
+        translateTextNode(node);
+
+      } else {
+
+        translateAttributes(node);
+
+      }
+    }
+  }
+
+  function translateCounts() {
+
+    const count =
+      document.getElementById("stat-count");
+
+    if (!count) {
+      return;
+    }
+
+    const original = count.textContent.trim();
+
+    const match = original.match(
+      /^(\d+)\s*(games?|results?|items?)$/i
+    );
+
+    if (!match) {
+      return;
+    }
+
+    const number = Number(match[1]);
+
+    count.textContent =
+      number.toLocaleString("fa-IR") + " بازی";
+  }
+
+  function updateBrand() {
+
+    const brand =
+      document.querySelector(".brand-name");
+
+    if (brand && brand.textContent !== "VOIDEX") {
+      brand.textContent = "VOIDEX";
+    }
+
+    if (
+      document.title === "Games Portal" ||
+      document.title === "VOIDEX"
+    ) {
+
+      document.title =
+        "VOIDEX | دنیای بازی‌های آنلاین";
+    }
+  }
+
+  function translatePage() {
+
+    if (translating) {
+      return;
+    }
+
+    translating = true;
+
+    try {
+
+      document.documentElement.lang = "fa";
+      document.documentElement.dir = "rtl";
+
+      translateTree(document.body);
+
+      translateCounts();
+
+      updateBrand();
+
+    } finally {
+
+      translating = false;
+
+    }
+  }
+
+  function initialize() {
+
+    translatePage();
+
+    const observer = new MutationObserver(
+      function (mutations) {
+
+        let needsUpdate = false;
+
+        for (const mutation of mutations) {
+
+          const target =
+            mutation.target.nodeType === 1
+              ? mutation.target
+              : mutation.target.parentElement;
+
+          if (
+            target &&
+            target.closest(".player-stage, #stage")
+          ) {
+            continue;
+          }
+
+          needsUpdate = true;
+
+          break;
+        }
+
+        if (needsUpdate) {
+          translatePage();
+        }
+
+      }
+    );
+
+    observer.observe(document.body, {
+
+      childList: true,
+
+      subtree: true,
+
+      characterData: true,
+
+      attributes: true,
+
+      attributeFilter: [
+        "title",
+        "placeholder",
+        "aria-label"
+      ]
+
+    });
+
+    window.VOIDEX_TRANSLATIONS = translations;
+
+    window.VOIDEX_translate = translatePage;
+
+    window.VOIDEX_VERSION = "1.0.0-fa";
+
+    console.log(
+      "%c VOIDEX %c نسخه فارسی فعال شد ",
+      "background:#5635ff;color:white;padding:8px;font-weight:bold;",
+      "background:#101525;color:#58e6ff;padding:8px;"
+    );
+  }
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initialize,
+      { once: true }
+    );
+
+  } else {
+
+    initialize();
+
+  }
+
+  window.addEventListener("load", translatePage);
+
+})();
+</script>
+
+</body>
+</html>
